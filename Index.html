@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMIR SAROY - Premium Temir Eshiklar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --iron-black: #0d0d0d;
+            --iron-dark-gray: #1a1a1a;
+            --iron-gray: #2c2c2c;
+            --gold: #d4af37; /* Oltin rang */
+            --gold-light: #f3e5ab; /* Ochiq oltin */
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--iron-black);
+            color: var(--text-light);
+            /* Metall tekstura fon */
+            background-image: 
+                linear-gradient(rgba(13, 13, 13, 0.9), rgba(13, 13, 13, 0.9)),
+                url('https://images.unsplash.com/photo-1574680034143-d0c759ed9d62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Asosiy karta - relsli eshik ko'rinishida */
+        .card {
+            background: linear-gradient(135deg, var(--iron-dark-gray) 0%, var(--iron-black) 100%);
+            border: 2px solid var(--gold); /* Oltin ramka */
+            border-radius: 10px;
+            padding: 50px 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Eshik romlari (chiziqlar) effekti */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--iron-gray);
+            transform: translateX(-50%);
+            opacity: 0.5;
+        }
+
+        /* Burchaklardagi metall detal */
+        .rivet {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, var(--gold-light), var(--gold));
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            z-index: 3;
+        }
+        .rivet.tl { top: 15px; left: 15px; }
+        .rivet.tr { top: 15px; right: 15px; }
+        .rivet.bl { bottom: 15px; left: 15px; }
+        .rivet.br { bottom: 15px; right: 15px; }
+
+        /* Logo qismi */
+        .logo-area {
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .store-name {
+            font-family: 'Cinzel', serif; /* Hashamatli shrift */
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .store-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* Taqsimlovchi oltin chiziq */
+        .divider {
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 30px auto;
+        }
+
+        /* Kontakt tugmalari */
+        .contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 16px 20px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--iron-gray);
+            background: rgba(26, 26, 26, 0.8);
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .btn i {
+            font-size: 1.4rem;
+            color: var(--gold); /* Ikonkalar oltin rangda */
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+            background: var(--iron-dark-gray);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn:hover i {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Hover uchun alohida ranglar */
+        .btn.instagram:hover { background: linear-gradient(45deg, #833AB4, #FD1D1d, #FCB045); border-color: transparent; }
+        .btn.instagram:hover i { color: #fff; }
+        
+        .btn.telegram:hover { background: #0088cc; border-color: transparent; }
+        .btn.telegram:hover i { color: #fff; }
+        
+        .btn.phone:hover { background: var(--gold); color: var(--iron-black); border-color: transparent; }
+        .btn.phone:hover i { color: var(--iron-black); }
+
+        /* Pastki qism */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* Animatsiyalar */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .card { animation: fadeInUp 1s ease-out; }
+        .logo-area { animation: fadeInUp 1.2s ease-out; }
+        .contacts { animation: fadeInUp 1.4s ease-out; }
+
+        /* Mobil versiya uchun */
+        @media (max-width: 480px) {
+            .store-name { font-size: 1.6rem; letter-spacing: 2px; }
+            .store-subtitle { font-size: 0.75rem; }
+            .btn { font-size: 0.9rem; padding: 14px; }
+            .logo-img { width: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <!-- Eshik romlari uchun burchakdagi detallar (Rivets) -->
+            <div class="rivet tl"></div>
+            <div class="rivet tr"></div>
+            <div class="rivet bl"></div>
+            <div class="rivet br"></div>
+
+            <!-- Logo qismi -->
+            <div class="logo-area">
+                <!-- Siz yubrgan rasm -->
+                <img src="https://z-cdn-media.chatglm.cn/files/6a1a143a-37f3-4791-84df-58fa3f787a35.jpg?auth_key=1886800422-8e5fa6ead35345ee80742e2495cb29db-0-8a8e718c9bb1e42afcf7fdcf9ae8dc7d" alt="Temir Saroy Logo" class="logo-img">
+                <h1 class="store-name">TEMIR SAROY</h1>
+                <p class="store-subtitle">Temir Eshiklar Ishlab Chiqarish</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Kontaktlar (SIZNING MA'LUMOTLARINGIZ BILAN) -->
+            <div class="contacts">
+                <!-- Instagram -->
+                <a href="https://instagram.com/temir_saroy" target="_blank" class="btn instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/+998994541513" target="_blank" class="btn telegram">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+
+                <!-- Telefon raqami -->
+                <a href="tel:+998994541513" class="btn phone">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+998 99 454 15 13</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 TEMIR SAROY. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+
+</body>
+                      </html>
